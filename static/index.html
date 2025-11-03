@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Security Scanner - Professional Security Assessment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="14" stroke="#3b82f6" stroke-width="2" fill="none"/>
+                    <path d="M16 8 L16 16 L22 20" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>NetSecure Scanner</span>
+            </div>
+            <div class="network-status" id="networkStatus">
+                <span class="status-dot"></span>
+                <span>EVE-NG Connected</span>
+            </div>
+        </header>
+
+        <!-- Landing Page -->
+        <section id="landingPage" class="page active">
+            <div class="hero-section">
+                <h1 class="hero-title">Network Security Assessment</h1>
+                <p class="hero-subtitle">Comprehensive vulnerability scanning powered by AI</p>
+                
+                <div class="scan-button-container">
+                    <button id="startScanBtn" class="start-scan-btn">
+                        <span class="btn-text">START SCAN</span>
+                        <div class="btn-ripple"></div>
+                    </button>
+                </div>
+
+                <div class="network-info">
+                    <div class="info-card">
+                        <div class="info-icon">🌐</div>
+                        <div class="info-content">
+                            <div class="info-label">Network</div>
+                            <div class="info-value">192.168.10.0/24</div>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">💻</div>
+                        <div class="info-content">
+                            <div class="info-label">Hosts</div>
+                            <div class="info-value">3 Devices</div>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">⚡</div>
+                        <div class="info-content">
+                            <div class="info-label">Last Scan</div>
+                            <div class="info-value" id="lastScanTime">Never</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="statScore">--</div>
+                        <div class="stat-label">Security Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statVulns">--</div>
+                        <div class="stat-label">Vulnerabilities</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statHosts">--</div>
+                        <div class="stat-label">Active Hosts</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statPorts">--</div>
+                        <div class="stat-label">Open Ports</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scanning Page -->
+        <section id="scanningPage" class="page">
+            <div class="scanning-container">
+                <h2 class="scanning-title">Scanning Network...</h2>
+                
+                <div class="progress-circle">
+                    <svg class="progress-ring" width="280" height="280">
+                        <circle class="progress-ring-bg" cx="140" cy="140" r="120"/>
+                        <circle class="progress-ring-fill" cx="140" cy="140" r="120" id="progressRing"/>
+                    </svg>
+                    <div class="progress-content">
+                        <div class="progress-percentage" id="progressPercentage">0%</div>
+                        <div class="progress-status" id="progressStatus">Initializing...</div>
+                    </div>
+                </div>
+
+                <div class="scanning-stages" id="scanningStages">
+                    <div class="stage" data-stage="1">
+                        <div class="stage-icon">🔍</div>
+                        <div class="stage-text">Discovering hosts</div>
+                        <div class="stage-status"></div>
+                    </div>
+                    <div class="stage" data-stage="2">
+                        <div class="stage-icon">🔌</div>
+                        <div class="stage-text">Scanning ports</div>
+                        <div class="stage-status"></div>
+                    </div>
+                    <div class="stage" data-stage="3">
+                        <div class="stage-icon">⚠️</div>
+                        <div class="stage-text">Detecting vulnerabilities</div>
+                        <div class="stage-status"></div>
+                    </div>
+                    <div class="stage" data-stage="4">
+                        <div class="stage-icon">🤖</div>
+                        <div class="stage-text">Analyzing with AI</div>
+                        <div class="stage-status"></div>
+                    </div>
+                    <div class="stage" data-stage="5">
+                        <div class="stage-icon">📄</div>
+                        <div class="stage-text">Generating report</div>
+                        <div class="stage-status"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Page -->
+        <section id="resultsPage" class="page">
+            <div class="results-container">
+                <div class="results-header">
+                    <h2>Security Assessment Complete</h2>
+                    <button class="btn-secondary" id="newScanBtn">Run New Scan</button>
+                </div>
+
+                <!-- Security Score -->
+                <div class="score-section">
+                    <div class="score-gauge">
+                        <svg class="gauge-svg" width="300" height="180" viewBox="0 0 300 180">
+                            <path class="gauge-bg" d="M 30 150 A 120 120 0 0 1 270 150" fill="none" stroke="#1e293b" stroke-width="20" stroke-linecap="round"/>
+                            <path class="gauge-fill" id="gaugeFill" d="M 30 150 A 120 120 0 0 1 270 150" fill="none" stroke="#3b82f6" stroke-width="20" stroke-linecap="round"/>
+                        </svg>
+                        <div class="gauge-content">
+                            <div class="gauge-score" id="securityScore">0</div>
+                            <div class="gauge-label">Security Score</div>
+                        </div>
+                    </div>
+                    <div class="score-info">
+                        <div class="risk-level" id="riskLevel">
+                            <span class="risk-badge">HIGH RISK</span>
+                        </div>
+                        <p class="score-description" id="scoreDescription">Your network requires immediate attention</p>
+                        <div class="comparison" id="comparison">
+                            <span class="comparison-label">Improvement:</span>
+                            <span class="comparison-value">+50%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vulnerability Summary -->
+                <div class="vulnerability-summary">
+                    <h3>Vulnerabilities Found</h3>
+                    <div class="vuln-cards">
+                        <div class="vuln-card critical">
+                            <div class="vuln-count" id="criticalCount">0</div>
+                            <div class="vuln-label">Critical</div>
+                        </div>
+                        <div class="vuln-card high">
+                            <div class="vuln-count" id="highCount">0</div>
+                            <div class="vuln-label">High</div>
+                        </div>
+                        <div class="vuln-card medium">
+                            <div class="vuln-count" id="mediumCount">0</div>
+                            <div class="vuln-label">Medium</div>
+                        </div>
+                        <div class="vuln-card low">
+                            <div class="vuln-count" id="lowCount">0</div>
+                            <div class="vuln-label">Low</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Host Details -->
+                <div class="hosts-section">
+                    <h3>Scanned Hosts</h3>
+                    <div class="hosts-grid" id="hostsGrid"></div>
+                </div>
+
+                <!-- AI Recommendations -->
+                <div class="ai-section">
+                    <div class="ai-header">
+                        <h3>🤖 AI-Powered Recommendations</h3>
+                        <div class="ai-badge">Powered by AI</div>
+                    </div>
+                    <div class="ai-summary" id="aiSummary"></div>
+                    <div class="priorities-grid" id="prioritiesGrid"></div>
+                </div>
+
+                <!-- Detailed Vulnerabilities -->
+                <div class="vulnerabilities-section">
+                    <h3>Vulnerability Details</h3>
+                    <div class="vulnerabilities-list" id="vulnerabilitiesList"></div>
+                </div>
+
+                <!-- Download Report -->
+                <div class="report-section">
+                    <div class="report-card">
+                        <h3>📊 Comprehensive Security Report</h3>
+                        <p>Download the complete assessment report with all findings and recommendations</p>
+                        <button class="btn-primary" id="downloadReportBtn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M10 12l-5-5h3V3h4v4h3l-5 5zm-7 5h14v2H3v-2z"/>
+                            </svg>
+                            Download Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

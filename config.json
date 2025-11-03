@@ -1,0 +1,29 @@
+{
+  "network": {
+    "subnet": "192.168.9.0/24",
+    "scan_range": "192.168.9.1-254",
+    "gateway": "192.168.9.1",
+    "description": "Live Production Network"
+  },
+  "scanner": {
+    "timeout": 10,
+    "port_timeout": 5,
+    "max_threads": 10,
+    "common_ports": [21, 22, 23, 25, 53, 80, 110, 143, 443, 445, 3306, 3389, 5900, 8080, 8443],
+    "service_detection": true,
+    "os_detection": true
+  },
+  "ai": {
+    "provider": "ollama",
+    "model": "llama3",
+    "base_url": "http://localhost:11434",
+    "enabled": true,
+    "timeout": 60
+  },
+  "reporting": {
+    "output_dir": "results",
+    "save_json": true,
+    "save_pdf": true,
+    "include_timestamps": true
+  }
+}
